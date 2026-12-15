@@ -137,6 +137,30 @@ const siteData = {
         "assets/images/proj-modeling-5.jpg"
       ],
       link: "projects/statistical-modeling.html"
+    },
+    {
+      id: "seal-meal",
+      title: "\"What Does the Seal Eat?\" Meal-Gacha Mini Program",
+      subtitle: "WeChat Mini Program — meal decision & nutrition companion (海豹吃什么)",
+      award: "Team Project",
+      year: "2026",
+      tags: ["WeChat Mini Program", "JavaScript", "UI / UX", "Probability Engine"],
+      summary: "Co-developed a WeChat mini program that turns \"what should I eat?\" into a gacha-style draw: seven meal-time pools, a rarity roll with 35/70 pity guarantees, dish resource management, meal logging and nutrition tracking across 15 pages.",
+      description: "\"What Does the Seal Eat?\" (海豹吃什么) is a WeChat mini program that gamifies daily meal decisions. Users pick a meal-time pool — breakfast, morning tea, lunch, afternoon tea, dinner or late-night (or let the app choose by time of day) — then pull a dish card with rarity tiers (rare / epic / legend) and a pity system guaranteeing an epic within 35 draws and a legend within 70. I co-developed the gacha engine, the dish pool resource management, and the collection (图鉴) progression, and helped build the full 15-page experience: meal logging, nutrition analysis, health dashboard, keyword search, themes and sound effects. The web page re-creates the core draw loop so visitors can try it in a browser; the real mini program is one WeChat scan away.",
+      highlights: [
+        "Gacha engine with seven meal-time pools and an auto pool that follows the clock",
+        "Rarity economy with 35-draw epic and 70-draw legend pity, persisted across sessions",
+        "Dish pool resource management: add, edit and delete dishes to keep draws balanced",
+        "Collection (图鉴) progression powered by local-storage draw history",
+        "15 pages in total — gacha, meal log, nutrition, health, search, themes and audio"
+      ],
+      image: "assets/images/proj-seal-1.png",
+      gallery: [
+        "assets/images/proj-seal-1.png",
+        "assets/images/proj-seal-2.png",
+        "assets/images/proj-seal-3.png"
+      ],
+      link: "projects/seal-meal.html"
     }
   ],
 

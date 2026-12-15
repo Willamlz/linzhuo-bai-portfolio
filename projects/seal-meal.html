@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seal Meal Mini Program | Linzhuo Bai</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261215">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- interactive WeChat-mini-program demo (scoped) ---------- */
+    .seal-demo-wrap { display:flex; gap:2.5rem; align-items:flex-start; flex-wrap:wrap; margin-bottom:2.5rem; }
+    .seal-phone {
+      width: 340px; flex: 0 0 340px; margin: 0 auto;
+      background: #1c1c1c; border-radius: 44px; padding: 12px;
+      box-shadow: 0 30px 60px rgba(28,28,28,.35), inset 0 0 0 2px #3a3a3a;
+    }
+    .seal-screen {
+      background: #f7f3ea; border-radius: 34px; overflow: hidden;
+      height: 600px; display: flex; flex-direction: column; position: relative;
+      font-family: var(--sans, "Inter", -apple-system, sans-serif);
+    }
+    .seal-statusbar {
+      height: 34px; display:flex; align-items:center; justify-content:space-between;
+      padding: 0 20px; font-size: 12px; font-weight: 600; color:#4a4a44; flex: 0 0 auto;
+    }
+    .seal-titlebar {
+      flex: 0 0 auto; text-align:center; font-weight:700; font-size:15px; color:#2e3d3a;
+      padding: 6px 0 10px; position: relative;
+      border-bottom: 1px solid rgba(58,168,143,.15);
+    }
+    .seal-titlebar .capsule {
+      position:absolute; right: 12px; top: 2px; width: 74px; height: 26px;
+      border: 1px solid rgba(0,0,0,.12); border-radius: 999px; background: rgba(255,255,255,.6);
+      display:flex; align-items:center; justify-content:space-evenly;
+    }
+    .seal-titlebar .capsule i { width: 4px; height: 4px; border-radius: 50%; background:#555; display:inline-block; margin: 0 1px; }
+    .seal-titlebar .capsule .dotwrap { display:flex; }
+    .seal-titlebar .capsule .circ { width: 14px; height: 14px; border: 1.5px solid #555; border-radius: 50%; }
+    .seal-body { flex: 1 1 auto; padding: 14px 16px; overflow-y: auto; }
+
+    .seal-tabs { display:flex; gap: 8px; margin-bottom: 14px; }
+    .seal-tab {
+      flex:1; text-align:center; padding: 8px 0; border-radius: 12px; font-size: 13px; font-weight: 700;
+      background: rgba(58,168,143,.1); color: #3aa88f; cursor: pointer; border: none;
+      transition: background .2s, color .2s; font-family: inherit;
+    }
+    .seal-tab.on { background: #3aa88f; color: #fff; box-shadow: 0 6px 14px rgba(58,168,143,.35); }
+
+    .seal-pools { display:flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .seal-pool {
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: #fff; color: #5c6b67; border: 1px solid rgba(58,168,143,.25); cursor: pointer;
+      transition: all .18s; font-family: inherit;
+    }
+    .seal-pool.on { background: #3aa88f; color: #fff; border-color: #3aa88f; }
+
+    .seal-card-zone { display:flex; flex-direction:column; align-items:center; margin-bottom: 12px; }
+    .seal-card {
+      width: 100%; max-width: 240px; min-height: 210px; border-radius: 20px;
+      background: #fffdf8; border: 1px solid rgba(58,168,143,.2);
+      box-shadow: 0 12px 28px rgba(46,61,58,.12);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap: 8px;
+      padding: 18px; text-align: center; position: relative; overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .seal-card.shake { animation: sealShake .5s ease; }
+    @keyframes sealShake {
+      0%,100% { transform: rotate(0); }
+      20% { transform: rotate(-5deg) scale(1.03); }
+      45% { transform: rotate(4deg) scale(1.05); }
+      70% { transform: rotate(-2deg) scale(1.02); }
+    }
+    .seal-card .dish-emoji { font-size: 56px; line-height: 1; filter: drop-shadow(0 6px 10px rgba(0,0,0,.15)); }
+    .seal-card .dish-name { font-size: 19px; font-weight: 800; color: #2e3d3a; }
+    .seal-card .dish-rar {
+      font-size: 11px; font-weight: 700; letter-spacing: .12em; padding: 3px 12px; border-radius: 999px; color:#fff;
+    }
+    .rar-rare   { background: linear-gradient(135deg,#4aa3df,#2f7fc4); }
+    .rar-epic   { background: linear-gradient(135deg,#9b6ee8,#7a3fd4); box-shadow: 0 0 14px rgba(155,110,232,.6); }
+    .rar-legend { background: linear-gradient(135deg,#f2b73c,#d98a12); box-shadow: 0 0 20px rgba(242,183,60,.8); }
+    .seal-card.epic { box-shadow: 0 0 0 2px rgba(155,110,232,.5), 0 14px 34px rgba(155,110,232,.3); }
+    .seal-card.legend { box-shadow: 0 0 0 2px rgba(242,183,60,.6), 0 14px 40px rgba(242,183,60,.35); }
+    .seal-card.legend::after {
+      content:""; position:absolute; inset:0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,240,190,.65) 50%, transparent 70%);
+      animation: legendSweep 1.1s ease forwards;
+    }
+    @keyframes legendSweep { from { transform: translateX(-100%);} to { transform: translateX(100%);} }
+    .seal-card .hint { font-size: 12px; color: #93a8a4; font-weight: 500; }
+
+    .seal-pity { display:flex; gap: 10px; justify-content:center; margin-bottom: 14px; }
+    .seal-pity .p {
+      background: rgba(58,168,143,.08); border-radius: 12px; padding: 6px 12px; font-size: 11px;
+      color: #5c6b67; font-weight: 600; text-align:center; min-width: 108px;
+    }
+    .seal-pity .p b { display:block; font-size: 14px; color: #2e3d3a; margin-top: 2px; }
+
+    .seal-draw-btn {
+      width: 100%; border: none; cursor: pointer; font-family: inherit;
+      background: linear-gradient(135deg,#3aa88f,#2c8a75); color: #fff;
+      font-size: 16px; font-weight: 800; letter-spacing: .04em;
+      padding: 14px 0; border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(58,168,143,.4), inset 0 1px 0 rgba(255,255,255,.3);
+      transition: transform .15s ease, box-shadow .15s ease; margin-bottom: 12px;
+    }
+    .seal-draw-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(58,168,143,.5), inset 0 1px 0 rgba(255,255,255,.3); }
+    .seal-draw-btn:active { transform: translateY(1px) scale(.98); }
+    .seal-draw-btn:disabled { opacity: .6; cursor: wait; }
+
+    .seal-history { display:flex; gap: 6px; flex-wrap: wrap; justify-content:center; }
+    .seal-history span {
+      background: #fff; border: 1px solid rgba(58,168,143,.2); border-radius: 999px;
+      font-size: 11px; font-weight: 600; color: #5c6b67; padding: 3px 10px;
+    }
+
+    .seal-coll-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .seal-coll-item {
+      aspect-ratio: 1; background: #fffdf8; border: 1px solid rgba(58,168,143,.18); border-radius: 12px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap: 2px;
+      font-size: 22px; position: relative;
+    }
+    .seal-coll-item small { font-size: 9px; color: #7d8d89; font-weight: 600; }
+    .seal-coll-item.locked { filter: grayscale(1); opacity: .35; }
+    .seal-coll-item .r-dot { position:absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 50%; }
+
+    .seal-note { font-size: 12px; color: #93a8a4; text-align:center; margin-top: 10px; }
+
+    .seal-side { flex: 1 1 300px; min-width: 280px; }
+    .seal-side h3 { font-size: 1.15rem; margin-bottom: .6rem; }
+    .seal-side p { color: var(--text-muted); font-size: .95rem; line-height: 1.7; margin-bottom: 1rem; }
+    .seal-qr-card { display:flex; gap: 1.4rem; align-items:center; background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 1.4rem; box-shadow: var(--glass-shadow); flex-wrap: wrap; }
+    .seal-qr-card img { width: 150px; height: 150px; border-radius: 12px; border: 1px solid rgba(0,0,0,.08); }
+    .seal-qr-card .qt { flex: 1 1 200px; }
+    .seal-qr-card .qt h3 { margin-bottom: .4rem; }
+    @media (max-width: 720px) {
+      .seal-demo-wrap { flex-direction: column; }
+      .seal-phone { flex-basis: auto; }
+    }
+  </style>
+</head>
+<body class="photo-bg">
+  <div class="page-photo" style="background-image:url('../assets/images/bg-snowtrain.jpg')"></div>
+    <nav class="navbar shelf-nav" id="navbar">
+    <div class="container shelf-bar">
+      <div class="shelf-brand">
+        <a href="../index.html" class="logo">Linzhuo<span>Bai</span></a>
+        <span class="brand-sub">A Portfolio in Eight Books</span>
+      </div>
+      <div class="shelf" aria-label="Site navigation — pick a book">
+        <div class="nav-links shelf-books">
+          <a class="nbook" href="../index.html" aria-label="Home" style="--c:#0B4F63;--t:#EFECE3">
+            <span class="no">No.01</span><span class="nb-title">Home</span>
+          </a>
+          <a class="nbook" href="../about.html" aria-label="About" style="--c:#E9E2CF;--t:#1C1C1C">
+            <span class="no">No.02</span><span class="nb-title">About</span>
+          </a>
+          <div class="nbook-wrap has-submenu">
+            <a class="nbook active" href="../academics/index.html" aria-label="Academic Project" style="--c:#2C2A55;--t:#EFECE3">
+              <span class="no">No.03</span><span class="nb-title">Academic</span>
+            </a>
+            <ul class="submenu shelf-submenu">
+              <li><a href="../academics/index.html">Overview &amp; Coursework</a></li>
+              <li><a href="../academics/index.html#research">Research</a></li>
+              <li><a href="../projects/index.html">Projects</a></li>
+              <li><a href="../projects/robot-competition.html">Robot Competition</a></li>
+              <li><a href="../projects/challenge-cup.html">Challenge Cup</a></li>
+              <li><a href="../projects/statistical-modeling.html">Statistical Modeling</a></li>
+              <li><a href="seal-meal.html">Seal Meal Mini Program</a></li>
+              <li><a href="../academics/index.html#philosophy">Philosophy</a></li>
+            </ul>
+          </div>
+          <a class="nbook" href="../video.html" aria-label="Video" style="--c:#26221E;--t:#EFECE3">
+            <span class="no">No.04</span><span class="nb-title">Video</span>
+          </a>
+          <a class="nbook" href="../volunteer.html" aria-label="Volunteer" style="--c:#7C2140;--t:#EFECE3">
+            <span class="no">No.05</span><span class="nb-title">Volunteer</span>
+          </a>
+          <a class="nbook" href="../hobbies.html" aria-label="Hobbies" style="--c:#14514C;--t:#EFECE3">
+            <span class="no">No.06</span><span class="nb-title">Hobbies</span>
+          </a>
+          <a class="nbook" href="../resume.html" aria-label="Resume" style="--c:#33415C;--t:#EFECE3">
+            <span class="no">No.07</span><span class="nb-title">Resume</span>
+          </a>
+          <a class="nbook" href="../contact.html" aria-label="Contact" style="--c:#A2402F;--t:#EFECE3">
+            <span class="no">No.08</span><span class="nb-title">Contact</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="breadcrumb" id="breadcrumb"></div>
+
+  <main>
+    <div class="container page-header">
+      <h1>"What Does the Seal Eat?" Meal-Gacha Mini Program</h1>
+      <p>WeChat Mini Program — team-developed meal decision &amp; nutrition companion (海豹吃什么)</p>
+    </div>
+
+    <section>
+      <div class="container">
+        <div class="card" style="margin-bottom:2rem;">
+          <div class="card-meta">
+            <span class="tag">WeChat Mini Program</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">UI / UX Design</span>
+            <span class="tag">Probability Engine</span>
+            <span class="tag tag-secondary">2026</span>
+          </div>
+          <p style="font-size:1.1rem;color:var(--text-muted);">
+            A WeChat mini program that turns the daily "what should I eat?" question into a gacha-style draw.
+            Users pick a meal-time pool (breakfast, lunch, late-night&hellip;), pull a dish card with rarity
+            tiers and a pity system, log meals, and track nutrition — wrapped in a collectible, game-like experience.
+          </p>
+        </div>
+
+        <h2 class="section-title" style="font-size:1.75rem;">Try the Web Re-creation</h2>
+        <p style="color:var(--text-muted);margin-bottom:1.5rem;">
+          The mini program itself runs only inside WeChat, so this page embeds a faithful web re-creation of its
+          core loop — pick a pool, pull a card, and watch the pity counters. Everything below is clickable.
+        </p>
+
+        <div class="seal-demo-wrap">
+          <div class="seal-phone" id="seal-demo">
+            <div class="seal-screen">
+              <div class="seal-statusbar"><span>9:41</span><span>5G&nbsp;&nbsp;&#9634;</span></div>
+              <div class="seal-titlebar">
+                海豹吃什么
+                <span class="capsule"><span class="dotwrap"><i></i><i></i><i></i></span><span class="circ"></span></span>
+              </div>
+              <div class="seal-body">
+                <div class="seal-tabs">
+                  <button class="seal-tab on" data-tab="gacha" type="button">&#127844; 抽卡</button>
+                  <button class="seal-tab" data-tab="coll" type="button">&#127903; 图鉴</button>
+                </div>
+
+                <div id="tab-gacha">
+                  <div class="seal-pools" id="seal-pools"></div>
+                  <div class="seal-card-zone">
+                    <div class="seal-card" id="seal-card">
+                      <img src="../assets/images/seal-mascot.png" alt="Seal mascot" style="width:86px;">
+                      <div class="hint" id="seal-hint">点击下方按钮，让海豹帮你决定</div>
+                    </div>
+                  </div>
+                  <div class="seal-pity">
+                    <div class="p">史诗保底<b id="pity-epic">0 / 35</b></div>
+                    <div class="p">传说保底<b id="pity-legend">0 / 70</b></div>
+                  </div>
+                  <button class="seal-draw-btn" id="seal-draw" type="button">海豹，吃什么！</button>
+                  <div class="seal-history" id="seal-history"></div>
+                  <div class="seal-note">网页复刻版 · 完整功能请扫码体验小程序</div>
+                </div>
+
+                <div id="tab-coll" style="display:none;">
+                  <div class="seal-coll-grid" id="seal-coll-grid"></div>
+                  <div class="seal-note">抽到新菜品会自动点亮图鉴（本地保存）</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="seal-side">
+            <h3>Pool Selection &amp; Resource Optimization</h3>
+            <p>
+              Seven meal-time pools (plus an auto mode that follows the clock) keep every draw relevant.
+              Dishes are managed as a shared resource pool — adding, editing and deleting dishes rebalances
+              what the seal can offer, so the "resource" of choices stays fresh and optimized.
+            </p>
+            <h3>Pity System &amp; Rarity Economy</h3>
+            <p>
+              Each draw rolls a rarity — 稀有 (rare), 史诗 (epic, guaranteed within 35 draws) or
+              传说 (legend, guaranteed within 70). Pity counters persist across sessions, giving every
+              pull long-term meaning and powering the collection （图鉴） progression.
+            </p>
+            <h3>Beyond the Draw</h3>
+            <p>
+              The full mini program also includes meal logging, nutrition analysis, a health dashboard,
+              keyword search, theme &amp; appearance customization, sound effects, and an achievement-like
+              collection system — 15 pages in total, built with native WXML / WXSS / JavaScript.
+            </p>
+          </div>
+        </div>
+
+        <h2 class="section-title" style="font-size:1.75rem;">What I Did</h2>
+        <ul class="feature-list" style="margin-bottom:2.5rem;">
+          <li>Co-developed the mini program end-to-end: 15 pages from gacha and meal logging to nutrition and health.</li>
+          <li>Implemented the pool-selection gacha engine — seven meal-time pools, auto pool by time of day, rarity roll with 35/70 pity guarantees.</li>
+          <li>Built the dish resource management: add / edit / delete dishes and pools, keeping the draw pool balanced and up to date.</li>
+          <li>Designed the collection （图鉴） progression with persistent pity and draw history via local storage.</li>
+          <li>Crafted the seal-themed UI: cream paper palette, teal accents, rarity glow effects and draw animations.</li>
+        </ul>
+
+        <h2 class="section-title" style="font-size:1.75rem;">Experience It on WeChat</h2>
+        <p style="color:var(--text-muted);margin-bottom:1.2rem;">
+          Scan the QR code with WeChat to open the mini program and try the real thing.
+        </p>
+        <div class="seal-qr-card" style="margin-bottom:2.5rem;">
+          <img src="../assets/images/seal-qrcode.jpg" alt="WeChat mini program QR code">
+          <div class="qt">
+            <h3>海豹吃什么 · WeChat Mini Program</h3>
+            <p style="margin-bottom:0;">
+              15 pages &middot; gacha draw &middot; meal logging &middot; nutrition &middot; health &middot; collection.
+              Scan with WeChat, or search the mini program by name.
+            </p>
+          </div>
+        </div>
+
+        <h2 class="section-title" style="font-size:1.75rem;">Screenshots</h2>
+        <div class="photo-row" id="project-gallery"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script>window.siteRootPrefix = "../";</script>
+  <script src="../assets/js/data.js?v=20261215"></script>
+  <script src="../assets/js/main.js?v=20261215"></script>
+  <script>
+    buildBreadcrumb([
+      { name: "Projects", url: "index.html" },
+      { name: "Seal Meal Mini Program", url: "seal-meal.html" }
+    ]);
+
+    /* ---------- web re-creation of the gacha core loop ---------- */
+    const DISHES = {
+      "早饭池": [
+        { e: "🥣", n: "小米粥", r: "rare" }, { e: "🥟", n: "小笼包", r: "rare" },
+        { e: "🍳", n: "煎蛋吐司", r: "rare" }, { e: "🥛", n: "豆浆油条", r: "rare" },
+        { e: "🥞", n: "香蕉松饼", r: "epic" },
+        { e: "🦭", n: "海豹豪华早茶", r: "legend" }
+      ],
+      "午饭池": [
+        { e: "🍚", n: "宫保鸡丁盖饭", r: "rare" }, { e: "🍜", n: "牛肉面", r: "rare" },
+        { e: "🥗", n: "轻食沙拉", r: "rare" }, { e: "🍱", n: "日式便当", r: "epic" },
+        { e: "🦞", n: "麻辣香锅", r: "epic" },
+        { e: "🦭", n: "海豹招牌大餐", r: "legend" }
+      ],
+      "下午茶池": [
+        { e: "🧋", n: "珍珠奶茶", r: "rare" }, { e: "🍰", n: "提拉米苏", r: "rare" },
+        { e: "🍪", n: "曲奇饼干", r: "rare" }, { e: "🍮", n: "焦糖布丁", r: "epic" },
+        { e: "🦭", n: "海豹限定甜品台", r: "legend" }
+      ],
+      "晚饭池": [
+        { e: "🍲", n: "番茄火锅", r: "rare" }, { e: "🥘", n: "黄焖鸡米饭", r: "rare" },
+        { e: "🍝", n: "意面", r: "rare" }, { e: "🍢", n: "烧烤拼盘", r: "epic" },
+        { e: "🦀", n: "海鲜大咖", r: "epic" },
+        { e: "🦭", n: "海豹满汉全席", r: "legend" }
+      ],
+      "夜宵池": [
+        { e: "🍜", n: "泡面加蛋", r: "rare" }, { e: "🥟", n: "深夜水饺", r: "rare" },
+        { e: "🍗", n: "炸鸡翅", r: "rare" }, { e: "🍢", n: "关东煮", r: "epic" },
+        { e: "🦭", n: "海豹深夜食堂", r: "legend" }
+      ]
+    };
+    // 自动（按时间）/ 早茶池 map onto the pools above for the demo
+    DISHES["早茶池"] = DISHES["早饭池"];
+    const POOL_LIST = ["自动（按时间）", "早饭池", "早茶池", "午饭池", "下午茶池", "晚饭池", "夜宵池"];
+
+    const RAR_LABEL = { rare: "稀有", epic: "史诗", legend: "传说" };
+    const state = {
+      pool: "自动（按时间）",
+      pityEpic: 0, pityLegend: 0,
+      history: [],
+      collected: new Set()
+    };
+
+    function currentPoolName() {
+      if (state.pool !== "自动（按时间）") return state.pool;
+      const h = new Date().getHours();
+      if (h < 10) return "早饭池";
+      if (h < 12) return "早茶池";
+      if (h < 15) return "午饭池";
+      if (h < 18) return "下午茶池";
+      if (h < 23) return "晚饭池";
+      return "夜宵池";
+    }
+
+    function renderPools() {
+      document.getElementById("seal-pools").innerHTML = POOL_LIST.map(p =>
+        `<button type="button" class="seal-pool${p === state.pool ? " on" : ""}" data-pool="${p}">${p}</button>`
+      ).join("");
+    }
+
+    function renderPity() {
+      document.getElementById("pity-epic").textContent = `${state.pityEpic} / 35`;
+      document.getElementById("pity-legend").textContent = `${state.pityLegend} / 70`;
+    }
+
+    function renderHistory() {
+      document.getElementById("seal-history").innerHTML = state.history.slice(0, 5)
+        .map(d => `<span>${d.e} ${d.n}</span>`).join("");
+    }
+
+    function renderColl() {
+      const all = Object.values(DISHES).flat().filter((d, i, arr) =>
+        d.r === "legend" || arr.findIndex(x => x.n === d.n) === i);
+      const unique = [...new Map(all.map(d => [d.n, d])).values()];
+      document.getElementById("seal-coll-grid").innerHTML = unique.map(d => {
+        const got = state.collected.has(d.n);
+        return `<div class="seal-coll-item${got ? "" : " locked"}">
+          ${got ? d.e : "？"}<small>${got ? d.n : "未获得"}</small>
+          ${got ? `<span class="r-dot rar-${d.r}"></span>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    function rollRarity() {
+      state.pityEpic++; state.pityLegend++;
+      if (state.pityLegend >= 70) { state.pityEpic = 0; state.pityLegend = 0; return "legend"; }
+      if (state.pityEpic >= 35) { state.pityEpic = 0; return "epic"; }
+      const x = Math.random();
+      if (x < 0.02) { state.pityEpic = 0; state.pityLegend = 0; return "legend"; }
+      if (x < 0.15) { state.pityEpic = 0; return "epic"; }
+      return "rare";
+    }
+
+    function draw() {
+      const btn = document.getElementById("seal-draw");
+      const card = document.getElementById("seal-card");
+      btn.disabled = true;
+      card.classList.remove("shake", "epic", "legend");
+      void card.offsetWidth;
+      card.classList.add("shake");
+      document.getElementById("seal-hint").textContent = "海豹思考中…";
+
+      setTimeout(() => {
+        const pool = DISHES[currentPoolName()];
+        const rarity = rollRarity();
+        const candidates = pool.filter(d => d.r === rarity);
+        const dish = candidates[Math.floor(Math.random() * candidates.length)];
+        state.collected.add(dish.n);
+        state.history.unshift(dish);
+        card.className = "seal-card " + rarity;
+        card.innerHTML = `
+          <div class="dish-emoji">${dish.e}</div>
+          <div class="dish-name">${dish.n}</div>
+          <div class="dish-rar rar-${rarity}">${RAR_LABEL[rarity]}</div>
+          <div class="hint">${currentPoolName()} · 已收入图鉴</div>`;
+        renderPity(); renderHistory(); renderColl();
+        btn.disabled = false;
+      }, 520);
+    }
+
+    document.getElementById("seal-pools").addEventListener("click", e => {
+      const b = e.target.closest("[data-pool]"); if (!b) return;
+      state.pool = b.dataset.pool; renderPools();
+    });
+    document.getElementById("seal-draw").addEventListener("click", draw);
+    document.querySelectorAll(".seal-tab").forEach(t => t.addEventListener("click", () => {
+      document.querySelectorAll(".seal-tab").forEach(x => x.classList.toggle("on", x === t));
+      document.getElementById("tab-gacha").style.display = t.dataset.tab === "gacha" ? "" : "none";
+      document.getElementById("tab-coll").style.display = t.dataset.tab === "coll" ? "" : "none";
+    }));
+
+    renderPools(); renderPity(); renderHistory(); renderColl();
+
+    /* gallery from data.js */
+    const pid = "seal-meal";
+    const proj = siteData.projects.find(p => p.id === pid);
+    if (proj && proj.gallery) {
+      document.getElementById("project-gallery").innerHTML = proj.gallery.map(src => `<img src="${siteRootPrefix}${src}" alt="${proj.title}" loading="lazy" onerror="this.style.display='none'">`).join("");
+    }
+
+    /* QA hooks: ?qa-epic / ?qa-legend / ?qa-coll force demo states */
+    (function () {
+      const q = new URLSearchParams(location.search).get("qa");
+      if (!q) return;
+      if (q === "coll") { document.querySelector('[data-tab="coll"]').click(); return; }
+      const card = document.getElementById("seal-card");
+      const states = {
+        "epic":   { e: "🍱", n: "日式便当", r: "epic",   pe: 12, pl: 41 },
+        "legend": { e: "🦭", n: "海豹满汉全席", r: "legend", pe: 0, pl: 0 }
+      };
+      const s = states[q]; if (!s) return;
+      state.pityEpic = s.pe; state.pityLegend = s.pl;
+      state.collected.add(s.n);
+      state.history.unshift({ e: s.e, n: s.n });
+      card.className = "seal-card " + s.r;
+      card.innerHTML = `
+        <div class="dish-emoji">${s.e}</div>
+        <div class="dish-name">${s.n}</div>
+        <div class="dish-rar rar-${s.r}">${RAR_LABEL[s.r]}</div>
+        <div class="hint">${currentPoolName()} · 已收入图鉴</div>`;
+      renderPity(); renderHistory(); renderColl();
+    })();
+  </script>
+</body>
+</html>
