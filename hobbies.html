@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hobbies & Interests | Linzhuo Bai</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261127">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="photo-bg">
+  <div class="page-photo" style="background-image:url('./assets/images/bg-peak.jpg')"></div>
+    <nav class="navbar shelf-nav" id="navbar">
+    <div class="container shelf-bar">
+      <div class="shelf-brand">
+        <a href="./index.html" class="logo">Linzhuo<span>Bai</span></a>
+        <span class="brand-sub">A Portfolio in Eight Books</span>
+      </div>
+      <div class="shelf" aria-label="Site navigation — pick a book">
+        <div class="nav-links shelf-books">
+          <a class="nbook" href="./index.html" aria-label="Home" style="--c:#0B4F63;--t:#EFECE3">
+            <span class="no">No.01</span><span class="nb-title">Home</span>
+          </a>
+          <a class="nbook" href="./about.html" aria-label="About" style="--c:#E9E2CF;--t:#1C1C1C">
+            <span class="no">No.02</span><span class="nb-title">About</span>
+          </a>
+          <div class="nbook-wrap has-submenu">
+            <a class="nbook" href="./academics/index.html" aria-label="Academic Project" style="--c:#2C2A55;--t:#EFECE3">
+              <span class="no">No.03</span><span class="nb-title">Academic</span>
+            </a>
+            <ul class="submenu shelf-submenu">
+              <li><a href="./academics/index.html">Overview &amp; Coursework</a></li>
+              <li><a href="./academics/index.html#research">Research</a></li>
+              <li><a href="./projects/index.html">Projects</a></li>
+              <li><a href="./projects/robot-competition.html">Robot Competition</a></li>
+              <li><a href="./projects/challenge-cup.html">Challenge Cup</a></li>
+              <li><a href="./projects/statistical-modeling.html">Statistical Modeling</a></li>
+              <li><a href="./academics/index.html#philosophy">Philosophy</a></li>
+            </ul>
+          </div>
+          <a class="nbook" href="./video.html" aria-label="Video" style="--c:#26221E;--t:#EFECE3">
+            <span class="no">No.04</span><span class="nb-title">Video</span>
+          </a>
+          <a class="nbook" href="./volunteer.html" aria-label="Volunteer" style="--c:#7C2140;--t:#EFECE3">
+            <span class="no">No.05</span><span class="nb-title">Volunteer</span>
+          </a>
+          <a class="nbook active" href="./hobbies.html" aria-label="Hobbies" style="--c:#14514C;--t:#EFECE3">
+            <span class="no">No.06</span><span class="nb-title">Hobbies</span>
+          </a>
+          <a class="nbook" href="./resume.html" aria-label="Resume" style="--c:#33415C;--t:#EFECE3">
+            <span class="no">No.07</span><span class="nb-title">Resume</span>
+          </a>
+          <a class="nbook" href="./contact.html" aria-label="Contact" style="--c:#A2402F;--t:#EFECE3">
+            <span class="no">No.08</span><span class="nb-title">Contact</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="breadcrumb" id="breadcrumb"></div>
+
+  <main>
+    <div class="container page-header">
+      <h1>Hobbies & Interests</h1>
+      <p id="hobbies-intro">Outside the lab and classroom, I recharge through music, sports, and community.</p>
+    </div>
+
+    <section>
+      <div class="container">
+        <div class="card-grid" id="hobbies-grid"></div>
+
+        <h2 class="section-title" style="font-size:1.75rem;margin-top:3rem;">More Moments</h2>
+        <p class="section-subtitle">A few extra snapshots from daily life. Click a photo to enlarge it.</p>
+        <div class="card-grid" id="photo-gallery"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <!-- expanded detail card (same floating modal as the HOME page) -->
+  <div class="modal-veil" id="itemModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <p class="modal-kicker" id="modalKicker"></p>
+      <h3 id="modalTitle"></h3>
+      <div class="modal-media" id="modalMedia"></div>
+      <p class="modal-body" id="modalBody"></p>
+      <div class="modal-foot" id="modalFoot" style="display:none"></div>
+      <button class="modal-back" id="modalBack">&#8592; Back</button>
+    </div>
+  </div>
+
+  <script>window.siteRootPrefix = "./";</script>
+  <script src="assets/js/data.js?v=20261127"></script>
+  <script src="assets/js/main.js?v=20261127"></script>
+  <script>
+    buildBreadcrumb([{ name: "Hobbies", url: "hobbies.html" }]);
+    document.getElementById("hobbies-intro").textContent = siteData.hobbies.intro;
+
+    /* detail data — same shape as the HOME page modal */
+    const modalData = {};
+
+    siteData.hobbies.items.forEach((item, i) => {
+      modalData["hobby-" + i] = {
+        title: item.title,
+        kicker: item.role,
+        body: item.description,
+        images: (item.images || [item.image]).slice(0, 3),
+        foot: `More on the <a href="index.html#sheet-life">Life &amp; Activities</a> chapter`
+      };
+    });
+
+    document.getElementById("hobbies-grid").innerHTML = siteData.hobbies.items.map((item, i) => `
+      <div class="card hobby-card clickable" tabindex="0" role="button" data-modal="hobby-${i}"
+           aria-label="${item.title}. Click to expand details.">
+        <div class="card-thumb">
+          <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.parentElement.style.display='none'">
+        </div>
+        <h3>${item.title}</h3>
+        <p><strong style="color:var(--blue);">${item.role}</strong></p>
+        <p>${item.description}</p>
+        <span class="card-hint">Click to expand &rarr;</span>
+      </div>
+    `).join("");
+
+    const gallery = (siteData.hobbies.gallery && siteData.hobbies.gallery.length) ? siteData.hobbies.gallery : [];
+    const momentCaps = ["A quiet evening out", "By the river at night", "Street art, on the way home"];
+    gallery.forEach((src, i) => {
+      modalData["moment-" + i] = {
+        title: momentCaps[i] || "A moment in life",
+        kicker: "More Moments",
+        body: "A small snapshot from daily life — kept as it was.",
+        images: [src],
+        foot: "",
+        photo: true
+      };
+    });
+    document.getElementById("photo-gallery").innerHTML = gallery.map((src, i) => `
+      <div class="card moment-card clickable" tabindex="0" role="button" data-modal="moment-${i}"
+           aria-label="Enlarge photo ${i + 1}">
+        <img src="${src}" alt="A moment in life" loading="lazy" onerror="this.parentElement.style.display='none'">
+        <span class="moment-cap">${momentCaps[i] || "A moment in life"} &#8599;</span>
+      </div>
+    `).join("");
+
+    /* ============ expanded detail card — open / close (idempotent) ============ */
+    const veil = document.getElementById("itemModal");
+    const mTitle = document.getElementById("modalTitle");
+    const mKicker = document.getElementById("modalKicker");
+    const mMedia = document.getElementById("modalMedia");
+    const mBody = document.getElementById("modalBody");
+    const mFoot = document.getElementById("modalFoot");
+
+    function openModal(d) {
+      mTitle.textContent = d.title || "";
+      mKicker.textContent = d.kicker || "";
+      mBody.textContent = d.body || "";
+      mMedia.innerHTML = (d.images || []).map(src =>
+        `<img src="${src}" alt="" loading="lazy" onerror="this.style.display='none'">`).join("");
+      mFoot.innerHTML = d.foot || "";
+      mFoot.style.display = d.foot ? "block" : "none";
+      veil.classList.toggle("is-photo", !!d.photo);
+      veil.hidden = false;
+      veil.querySelector(".modal-card").scrollTop = 0;
+    }
+    function closeModal() { veil.hidden = true; veil.classList.remove("is-photo"); }
+
+    document.addEventListener("click", (e) => {
+      if (!veil.hidden && (e.target === veil || e.target.closest(".modal-close, .modal-back"))) { closeModal(); return; }
+      const opener = e.target.closest("[data-modal]");
+      if (!opener || e.target.closest("a")) return;
+      const d = modalData[opener.dataset.modal];
+      if (d) { e.preventDefault(); openModal(d); }
+    });
+    document.getElementById("modalBack").addEventListener("click", closeModal);
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !veil.hidden) { closeModal(); return; }
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-modal]")) {
+        const d = modalData[e.target.dataset.modal];
+        if (d) { e.preventDefault(); openModal(d); }
+      }
+    });
+  </script>
+</body>
+</html>

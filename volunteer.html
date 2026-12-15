@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer & Social Practice | Linzhuo Bai</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261127">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="photo-bg">
+  <div class="page-photo" style="background-image:url('./assets/images/bg-night.jpg')"></div>
+    <nav class="navbar shelf-nav" id="navbar">
+    <div class="container shelf-bar">
+      <div class="shelf-brand">
+        <a href="./index.html" class="logo">Linzhuo<span>Bai</span></a>
+        <span class="brand-sub">A Portfolio in Eight Books</span>
+      </div>
+      <div class="shelf" aria-label="Site navigation — pick a book">
+        <div class="nav-links shelf-books">
+          <a class="nbook" href="./index.html" aria-label="Home" style="--c:#0B4F63;--t:#EFECE3">
+            <span class="no">No.01</span><span class="nb-title">Home</span>
+          </a>
+          <a class="nbook" href="./about.html" aria-label="About" style="--c:#E9E2CF;--t:#1C1C1C">
+            <span class="no">No.02</span><span class="nb-title">About</span>
+          </a>
+          <div class="nbook-wrap has-submenu">
+            <a class="nbook" href="./academics/index.html" aria-label="Academic Project" style="--c:#2C2A55;--t:#EFECE3">
+              <span class="no">No.03</span><span class="nb-title">Academic</span>
+            </a>
+            <ul class="submenu shelf-submenu">
+              <li><a href="./academics/index.html">Overview &amp; Coursework</a></li>
+              <li><a href="./academics/index.html#research">Research</a></li>
+              <li><a href="./projects/index.html">Projects</a></li>
+              <li><a href="./projects/robot-competition.html">Robot Competition</a></li>
+              <li><a href="./projects/challenge-cup.html">Challenge Cup</a></li>
+              <li><a href="./projects/statistical-modeling.html">Statistical Modeling</a></li>
+              <li><a href="./academics/index.html#philosophy">Philosophy</a></li>
+            </ul>
+          </div>
+          <a class="nbook" href="./video.html" aria-label="Video" style="--c:#26221E;--t:#EFECE3">
+            <span class="no">No.04</span><span class="nb-title">Video</span>
+          </a>
+          <a class="nbook active" href="./volunteer.html" aria-label="Volunteer" style="--c:#7C2140;--t:#EFECE3">
+            <span class="no">No.05</span><span class="nb-title">Volunteer</span>
+          </a>
+          <a class="nbook" href="./hobbies.html" aria-label="Hobbies" style="--c:#14514C;--t:#EFECE3">
+            <span class="no">No.06</span><span class="nb-title">Hobbies</span>
+          </a>
+          <a class="nbook" href="./resume.html" aria-label="Resume" style="--c:#33415C;--t:#EFECE3">
+            <span class="no">No.07</span><span class="nb-title">Resume</span>
+          </a>
+          <a class="nbook" href="./contact.html" aria-label="Contact" style="--c:#A2402F;--t:#EFECE3">
+            <span class="no">No.08</span><span class="nb-title">Contact</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="breadcrumb" id="breadcrumb"></div>
+
+  <main>
+    <div class="container page-header">
+      <h1>Volunteer & Social Practice</h1>
+      <p>Learning beyond the classroom through service and field work.</p>
+    </div>
+
+    <section>
+      <div class="container">
+        <div class="card-grid" style="margin-bottom:3rem;">
+          <div class="card" style="text-align:center;">
+            <h3 class="gradient-text" style="font-size:2.5rem;margin:0;">114h</h3>
+            <p style="color:var(--text-muted);">Volunteer Hours</p>
+          </div>
+          <div class="card" style="text-align:center;">
+            <h3 class="gradient-text" style="font-size:2.5rem;margin:0;">46h</h3>
+            <p style="color:var(--text-muted);">Labor-Education Hours</p>
+          </div>
+          <div class="card" style="text-align:center;">
+            <h3 class="gradient-text" style="font-size:2.5rem;margin:0;">200+</h3>
+            <p style="color:var(--text-muted);">Students Reached</p>
+          </div>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden;margin-bottom:3rem;">
+          <img src="assets/images/volunteer-photo.jpg" alt="Volunteer activity" style="width:100%;max-height:420px;object-fit:cover;">
+        </div>
+
+        <div class="timeline" id="volunteer-timeline"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script>window.siteRootPrefix = "./";</script>
+  <script src="assets/js/data.js?v=20261127"></script>
+  <script src="assets/js/main.js?v=20261127"></script>
+  <script>
+    buildBreadcrumb([{ name: "Volunteer", url: "volunteer.html" }]);
+
+    document.getElementById("volunteer-timeline").innerHTML = siteData.volunteer.activities.map(a => `
+      <div class="timeline-item">
+        <span class="time">${a.time}</span>
+        <h3>${a.title}</h3>
+        <p>${a.description}</p>
+        ${(a.images && a.images.length) ? `<div class="photo-row">${a.images.map(src => `<img src="${src}" alt="${a.title}" loading="lazy" onerror="this.style.display='none'">`).join("")}</div>` : ""}
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Project | Linzhuo Bai</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261127">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body class="photo-bg">
+  <div class="page-photo" style="background-image:url('../assets/images/bg-snowtrain.jpg')"></div>
+    <nav class="navbar shelf-nav" id="navbar">
+    <div class="container shelf-bar">
+      <div class="shelf-brand">
+        <a href="../index.html" class="logo">Linzhuo<span>Bai</span></a>
+        <span class="brand-sub">A Portfolio in Eight Books</span>
+      </div>
+      <div class="shelf" aria-label="Site navigation — pick a book">
+        <div class="nav-links shelf-books">
+          <a class="nbook" href="../index.html" aria-label="Home" style="--c:#0B4F63;--t:#EFECE3">
+            <span class="no">No.01</span><span class="nb-title">Home</span>
+          </a>
+          <a class="nbook" href="../about.html" aria-label="About" style="--c:#E9E2CF;--t:#1C1C1C">
+            <span class="no">No.02</span><span class="nb-title">About</span>
+          </a>
+          <div class="nbook-wrap has-submenu">
+            <a class="nbook active" href="index.html" aria-label="Academic Project" style="--c:#2C2A55;--t:#EFECE3">
+              <span class="no">No.03</span><span class="nb-title">Academic</span>
+            </a>
+            <ul class="submenu shelf-submenu">
+              <li><a href="index.html">Overview &amp; Coursework</a></li>
+              <li><a href="index.html#research">Research</a></li>
+              <li><a href="../projects/index.html">Projects</a></li>
+              <li><a href="../projects/robot-competition.html">Robot Competition</a></li>
+              <li><a href="../projects/challenge-cup.html">Challenge Cup</a></li>
+              <li><a href="../projects/statistical-modeling.html">Statistical Modeling</a></li>
+              <li><a href="index.html#philosophy">Philosophy</a></li>
+            </ul>
+          </div>
+          <a class="nbook" href="../video.html" aria-label="Video" style="--c:#26221E;--t:#EFECE3">
+            <span class="no">No.04</span><span class="nb-title">Video</span>
+          </a>
+          <a class="nbook" href="../volunteer.html" aria-label="Volunteer" style="--c:#7C2140;--t:#EFECE3">
+            <span class="no">No.05</span><span class="nb-title">Volunteer</span>
+          </a>
+          <a class="nbook" href="../hobbies.html" aria-label="Hobbies" style="--c:#14514C;--t:#EFECE3">
+            <span class="no">No.06</span><span class="nb-title">Hobbies</span>
+          </a>
+          <a class="nbook" href="../resume.html" aria-label="Resume" style="--c:#33415C;--t:#EFECE3">
+            <span class="no">No.07</span><span class="nb-title">Resume</span>
+          </a>
+          <a class="nbook" href="../contact.html" aria-label="Contact" style="--c:#A2402F;--t:#EFECE3">
+            <span class="no">No.08</span><span class="nb-title">Contact</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="breadcrumb" id="breadcrumb"></div>
+
+  <main>
+    <div class="container page-header">
+      <h1>Academic Project</h1>
+      <p>Coursework, research, and projects — scroll down through the chapters.</p>
+    </div>
+    <div id="academic-sections"></div>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <!-- expanded project detail card -->
+  <div class="modal-veil" id="itemModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <p class="modal-kicker" id="modalKicker"></p>
+      <h3 id="modalTitle"></h3>
+      <div class="modal-media" id="modalMedia"></div>
+      <p class="modal-body" id="modalBody"></p>
+      <div class="modal-foot" id="modalFoot" style="display:none"></div>
+      <button class="modal-back" id="modalBack">&#8592; Back to projects</button>
+    </div>
+  </div>
+
+  <script>window.siteRootPrefix = "../";</script>
+  <script src="../assets/js/data.js?v=20261127"></script>
+  <script src="../assets/js/main.js?v=20261127"></script>
+  <script>
+    buildBreadcrumb([{ name: "Academic Project", url: "index.html" }]);
+
+    const A = siteData.academics;
+    const sections = [];
+    const wrap = (id, title, sub, body) => `
+      <section class="section" id="${id}">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">${title}</h2>
+            <p class="section-subtitle">${sub}</p>
+          </div>
+          ${body}
+        </div>
+      </section>`;
+
+    // Chapter 1: Overview & Stats
+    sections.push(wrap("overview", "Overview", "Key numbers from my first years at BUCT.", `
+      <p style="color:var(--ink-soft);font-size:1.05rem;line-height:1.75;max-width:70ch;">${A.overview}</p>
+      <div class="card-grid" style="margin-top:1.5rem;">
+        ${A.stats.map(s => `
+          <div class="card" style="text-align:center;">
+            <h3 style="font-size:2rem;margin:0;color:var(--blue);">${s.value}</h3>
+            <p style="margin:0.4rem 0 0;color:var(--text-muted);">${s.label}</p>
+          </div>`).join("")}
+        <div class="card" style="text-align:center;">
+          <h3 style="font-size:2rem;margin:0;color:var(--blue);">${siteData.personal.gpa}</h3>
+          <p style="margin:0.4rem 0 0;color:var(--text-muted);">GPA / 4.33</p>
+        </div>
+      </div>`));
+
+    // Chapter 2: Coursework
+    sections.push(wrap("coursework", "Coursework", "Core courses and results, term by term.", `
+      ${A.coursework.map(c => `
+        <div class="course-row">
+          <div>
+            <h3 style="margin:0;color:var(--ink);">${c.name}</h3>
+            <p>${c.description}</p>
+          </div>
+          <div class="score">${c.score}</div>
+        </div>`).join("")}`));
+
+    // Chapter 3: Research
+    const r = A.research;
+    sections.push(wrap("research", "Research", "What I explored with my supervisors.", `
+      <div class="card">
+        <h3 style="margin-top:0;">${r.title}</h3>
+        <p><strong style="color:var(--blue);">${r.group}</strong> · ${r.time}</p>
+        <p>${r.description}</p>
+        <ul class="feature-list">
+          ${r.highlights.map(h => `<li>${h}</li>`).join("")}
+        </ul>
+        ${ (r.images && r.images.length) ? `
+        <div class="photo-row">
+          ${r.images.map(src => `<img src="${siteRootPrefix}${src}" alt="${r.title}" loading="lazy" onerror="this.style.display='none'">`).join("")}
+        </div>` : `` }
+      </div>`));
+
+    // Chapter 4: Projects preview — click any card to reveal the expanded detail card
+    const modalData = {};
+    siteData.projects.forEach(p => {
+      modalData["proj-" + p.id] = {
+        title: p.title,
+        kicker: `${p.award} · ${p.year}`,
+        body: p.description,
+        images: (p.gallery || [p.image]).slice(0, 3).map(src => `${siteRootPrefix}${src}`),
+        foot: `Full chapter: <a href="${siteRootPrefix}${p.link}">Open the full case study &rarr;</a>`
+      };
+    });
+    sections.push(wrap("projects", "Projects", "Click a card to expand the full story.", `
+      <div class="card-grid">
+        ${siteData.projects.map(p => `
+          <div class="card project-card clickable" tabindex="0" role="button" data-modal="proj-${p.id}"
+               aria-label="${p.title}. Click to expand details.">
+            <div class="card-thumb">
+              <img src="${siteRootPrefix}${p.image}" alt="${p.title}" loading="lazy" onerror="this.parentElement.style.display='none'">
+            </div>
+            <h3>${p.title}</h3>
+            <p>${p.summary}</p>
+            <span class="learn-more">Learn more &rarr;</span>
+          </div>`).join("")}
+      </div>`));
+
+    // Chapter 5: Philosophy (blank for now)
+    const ph = A.philosophy;
+    sections.push(wrap("philosophy", "Philosophy", "How I think about learning.", `
+      ${ (ph.quote) ? `
+        <div class="quote-card">&#8220;${ph.quote}&#8221;${ph.quoteZh ? `<span class="quote-zh">${ph.quoteZh}</span>` : ""}</div>
+        ${ (ph.items && ph.items.length) ? `
+        <div class="card-grid" style="margin-top:1.5rem;">
+          ${ph.items.map(i => `<div class="card"><h3>${i.title}</h3><p>${i.text}</p></div>`).join("")}
+        </div>` : "" }
+      ` : `<div class="empty-note">Coming soon — Linzhuo will share his learning philosophy here.</div>` }`));
+
+    document.getElementById("academic-sections").innerHTML = sections.join("");
+
+    /* ============ expanded detail card — open / close (idempotent) ============ */
+    const veil = document.getElementById("itemModal");
+    const mTitle = document.getElementById("modalTitle");
+    const mKicker = document.getElementById("modalKicker");
+    const mMedia = document.getElementById("modalMedia");
+    const mBody = document.getElementById("modalBody");
+    const mFoot = document.getElementById("modalFoot");
+
+    function openModal(d) {
+      mTitle.textContent = d.title || "";
+      mKicker.textContent = d.kicker || "";
+      mBody.textContent = d.body || "";
+      mMedia.innerHTML = (d.images || []).map(src =>
+        `<img src="${src}" alt="" loading="lazy" onerror="this.style.display='none'">`).join("");
+      mFoot.innerHTML = d.foot || "";
+      mFoot.style.display = d.foot ? "block" : "none";
+      veil.hidden = false;
+      veil.querySelector(".modal-card").scrollTop = 0;
+    }
+    function closeModal() { veil.hidden = true; }
+
+    document.addEventListener("click", (e) => {
+      if (!veil.hidden && (e.target === veil || e.target.closest(".modal-close, .modal-back"))) { closeModal(); return; }
+      const opener = e.target.closest("[data-modal]");
+      if (!opener || e.target.closest("a")) return;
+      const d = modalData[opener.dataset.modal];
+      if (d) { e.preventDefault(); openModal(d); }
+    });
+    document.getElementById("modalBack").addEventListener("click", closeModal);
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !veil.hidden) { closeModal(); return; }
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-modal]")) {
+        const d = modalData[e.target.dataset.modal];
+        if (d) { e.preventDefault(); openModal(d); }
+      }
+    });
+  </script>
+</body>
+</html>
