@@ -164,7 +164,7 @@ const siteData = {
     },
     {
       id: "jiang-racing-story",
-      title: "\"Jiang\" — A Cat-Meme Racing Story",
+      title: "English Story Conducting Project",
       subtitle: "English Course Project — designed from classmates' ideas",
       award: "Course Project",
       year: "2026",
