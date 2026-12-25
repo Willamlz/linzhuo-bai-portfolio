@@ -161,6 +161,30 @@ const siteData = {
         "assets/images/proj-seal-3.png"
       ],
       link: "projects/seal-meal.html"
+    },
+    {
+      id: "jiang-racing-story",
+      title: "\"Jiang\" — A Cat-Meme Racing Story",
+      subtitle: "English Course Project — designed from classmates' ideas",
+      award: "Course Project",
+      year: "2026",
+      tags: ["Storytelling", "Video Production", "English", "AI-assisted"],
+      summary: "A team-made English story film starring Jiang, a cat who rises from a discovered talent to a racing legend — told with internet cat memes as the character IP, AI-generated scenes, and bilingual subtitles.",
+      description: "For our English class assignment on designing an English story, our team turned ideas collected from classmates into a four-minute film: the legend of Jiang, an ordinary cat whose hidden talent is discovered and who grows into a generation's racing champion. We used internet cat memes as the characters' IP, generated cinematic scenes with AI tools, and narrated the story in English with bilingual subtitles — so the film works both as language practice and as a piece of visual storytelling.",
+      highlights: [
+        "Collected and structured story ideas from classmates into one script",
+        "Cast internet cat memes as the character IP — instantly recognizable and full of personality",
+        "Generated cinematic scenes with AI tools, from Inner Mongolia grasslands to the race track",
+        "English narration with bilingual (English–Chinese) subtitles",
+        "A four-minute hero's journey: talent discovered, trials overcome, legend born"
+      ],
+      image: "assets/images/proj-jiang-1.jpg",
+      gallery: [
+        "assets/images/proj-jiang-1.jpg",
+        "assets/images/proj-jiang-2.jpg",
+        "assets/images/proj-jiang-3.jpg"
+      ],
+      link: "projects/jiang-racing-story.html"
     }
   ],
 
