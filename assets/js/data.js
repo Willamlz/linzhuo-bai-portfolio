@@ -181,6 +181,8 @@ const siteData = {
       image: "assets/images/proj-jiang-1.jpg",
       gallery: [
         "assets/images/proj-jiang-1.jpg",
+        "assets/images/proj-jiang-meme-1.jpg",
+        "assets/images/proj-jiang-meme-2.jpg",
         "assets/images/proj-jiang-2.jpg",
         "assets/images/proj-jiang-3.jpg"
       ],
